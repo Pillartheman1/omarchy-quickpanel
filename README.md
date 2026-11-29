@@ -1,8 +1,12 @@
 # Quickpanel
 
+![Quickpanel open on Omarchy](docs/screenshot.png)
+
 [![Built for Omarchy: Plugin](https://raw.githubusercontent.com/tcballard/omarchy-badges/75975e5b5bf75e7ede3764bcd2950046f7abfe2c/badges/v1/omarchy-plugin.svg)](https://github.com/tcballard/omarchy-badges)
 
 Hot-edge quick panel for [Omarchy](https://omarchy.org). Dwell on the right, left, or bottom edge of the screen and a panel slides out with quick controls, pinned apps, and widgets. **Super+Shift+Z** toggles it from the keyboard (keybind below).
+
+![Quickpanel open on Omarchy](docs/screenshot.png)
 
 **ID:** `daniel.quickpanel`
 
