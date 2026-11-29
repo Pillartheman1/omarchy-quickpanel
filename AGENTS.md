@@ -79,7 +79,6 @@ Omarchy itself does not register community plugin skills into
 | `Model.js` | Pins/widgets/edge parse + place/move |
 | `widgets/` | Widget QML modules |
 | `.grok/skills/quickpanel/` | Agent skill for adding widgets |
-| `NEO.md` | Handoff brief for Neo (Grok Bot) — current state + hard rules |
 
 Config on disk: `~/.config/omarchy/extensions/daniel.quickpanel.json`.
 Reload shell after QML changes if the keepLoaded overlay looks stale:
