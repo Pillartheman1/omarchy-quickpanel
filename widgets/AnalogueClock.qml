@@ -1,6 +1,6 @@
 import QtQuick
 import qs.Commons
-
+import qs.Commons as Commons
 // Analogue wall clock that follows the active Omarchy theme via Color / Style.
 // Static dial is painted once; only the hands layer ticks every second.
 Item {
@@ -15,11 +15,11 @@ Item {
   property string dateLabel: ""
 
   readonly property string paletteKey: [
-    String(Color.accent),
-    String(Color.muted),
-    String(Color.popups.text),
-    String(Color.popups.border),
-    String(Color.popups.background)
+    String(Commons.Color.accent),
+    String(Commons.Color.muted),
+    String(Commons.Color.popups.text),
+    String(Commons.Color.popups.border),
+    String(Commons.Color.popups.background)
   ].join("|")
 
   // Cache Style.space lookups used inside paint (avoid per-tick allocation).
@@ -112,10 +112,10 @@ Item {
           var cx = width / 2
           var cy = height / 2
           var r = size / 2
-          var text = Color.popups.text
-          var muted = Color.muted
-          var border = Color.popups.border
-          var fill = Util.alpha(Color.popups.background, 0.55)
+          var text = Commons.Color.popups.text
+          var muted = Commons.Color.muted
+          var border = Commons.Color.popups.border
+          var fill = Util.alpha(Commons.Color.popups.background, 0.55)
           var s1 = root.s1
           var s2 = root.s2
           var s5 = root.s5
@@ -170,8 +170,8 @@ Item {
           var minutes = d.getMinutes()
           var seconds = d.getSeconds()
 
-          var accent = Color.accent
-          var text = Color.popups.text
+          var accent = Commons.Color.accent
+          var text = Commons.Color.popups.text
           var s2 = root.s2
           var s3 = root.s3
           var s4 = root.s4
@@ -220,7 +220,7 @@ Item {
       horizontalAlignment: Text.AlignHCenter
       textFormat: Text.PlainText
       text: root.dateLabel
-      color: Color.muted
+      color: Commons.Color.muted
       font.family: Style.font.family
       font.pixelSize: Style.font.body
       elide: Text.ElideRight

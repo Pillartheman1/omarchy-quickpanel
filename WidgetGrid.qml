@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "widgets"
 
@@ -375,12 +376,12 @@ Item {
         radius: Style.cornerRadius
         visible: root.dragging && (cell.isEmpty || cell.isDropTarget)
         color: cell.isDropTarget && cell.isEmpty
-          ? Util.alpha(Color.accent, 0.18)
-          : Util.alpha(Color.muted, 0.10)
+          ? Util.alpha(Commons.Color.accent, 0.18)
+          : Util.alpha(Commons.Color.muted, 0.10)
         border.width: Math.max(1, Style.spacing.hairline)
         border.color: cell.isDropTarget
-          ? Color.accent
-          : Util.alpha(Color.muted, 0.45)
+          ? Commons.Color.accent
+          : Util.alpha(Commons.Color.muted, 0.45)
       }
 
       Loader {
@@ -419,9 +420,9 @@ Item {
       Rectangle {
         anchors.fill: parent
         radius: Style.cornerRadius
-        color: Util.alpha(Color.muted, 0.14)
+        color: Util.alpha(Commons.Color.muted, 0.14)
         border.width: Math.max(1, Style.spacing.hairline)
-        border.color: Util.alpha(Color.muted, 0.4)
+        border.color: Util.alpha(Commons.Color.muted, 0.4)
         visible: cell.isDragSource
         z: -1
       }
@@ -433,7 +434,7 @@ Item {
         border.width: cell.isDropTarget && !cell.isEmpty && !cell.isDragSource
           ? Math.max(1, Style.space(2))
           : 0
-        border.color: Color.accent
+        border.color: Commons.Color.accent
         visible: border.width > 0
         z: 10
       }
@@ -448,7 +449,7 @@ Item {
         radius: width / 2
         z: 30
         visible: root.editMode && cell.isStart && cell.occ && !cell.isDragSource
-        color: Color.urgent
+        color: Commons.Color.urgent
         border.width: Math.max(1, Style.spacing.hairline)
         border.color: Util.alpha("#ffffff", 0.35)
 
@@ -715,16 +716,16 @@ Item {
     Rectangle {
       anchors.fill: parent
       radius: Style.cornerRadius
-      color: Util.alpha(Color.popups.background, 0.92)
+      color: Util.alpha(Commons.Color.popups.background, 0.92)
       border.width: Math.max(1, Style.space(1))
-      border.color: Color.accent
+      border.color: Commons.Color.accent
     }
 
     Text {
       anchors.centerIn: parent
       textFormat: Text.PlainText
       text: root.dragWidgetId
-      color: Color.popups.text
+      color: Commons.Color.popups.text
       font.family: Style.font.family
       font.pixelSize: Style.font.body
       font.bold: true

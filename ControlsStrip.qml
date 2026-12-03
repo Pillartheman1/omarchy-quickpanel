@@ -5,6 +5,7 @@ import Quickshell.Networking
 import Quickshell.Services.Pipewire
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Compact quick-settings row above the app grid. Left-click toggles; the
@@ -211,7 +212,7 @@ Item {
     height: visible ? implicitHeight : 0
     textFormat: Text.PlainText
     text: root.t("controls", "Controls")
-    color: Color.popups.text
+    color: Commons.Color.popups.text
     opacity: 0.7
     font.family: Style.font.family
     font.pixelSize: Style.font.caption
@@ -257,14 +258,14 @@ Item {
           anchors.fill: parent
           radius: Style.cornerRadius
           color: {
-            if (!tile.canUse) return Util.alpha(Color.muted, 0.08)
-            if (tile.active) return Util.alpha(Color.accent, 0.22)
-            return Util.alpha(Color.popups.text, 0.06)
+            if (!tile.canUse) return Util.alpha(Commons.Color.muted, 0.08)
+            if (tile.active) return Util.alpha(Commons.Color.accent, 0.22)
+            return Util.alpha(Commons.Color.popups.text, 0.06)
           }
           border.width: Math.max(1, Style.spacing.hairline)
           border.color: tile.active
-            ? Util.alpha(Color.accent, 0.7)
-            : Util.alpha(Color.popups.border, 0.55)
+            ? Util.alpha(Commons.Color.accent, 0.7)
+            : Util.alpha(Commons.Color.popups.border, 0.55)
 
           Behavior on color {
             ColorAnimation { duration: Style.duration(100) }
@@ -281,8 +282,8 @@ Item {
             textFormat: Text.PlainText
             text: root.tileGlyph(tile.tileId)
             color: {
-              if (!tile.canUse) return Util.alpha(Color.muted, 0.5)
-              return tile.active ? Color.accent : Color.popups.text
+              if (!tile.canUse) return Util.alpha(Commons.Color.muted, 0.5)
+              return tile.active ? Commons.Color.accent : Commons.Color.popups.text
             }
             font.family: Style.font.family
             font.pixelSize: Style.font.icon
@@ -295,7 +296,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             textFormat: Text.PlainText
             text: root.tileLabel(tile.tileId)
-            color: tile.canUse ? Color.popups.text : Util.alpha(Color.muted, 0.6)
+            color: tile.canUse ? Commons.Color.popups.text : Util.alpha(Commons.Color.muted, 0.6)
             opacity: tile.active ? 1 : 0.75
             font.family: Style.font.family
             font.pixelSize: Style.font.caption

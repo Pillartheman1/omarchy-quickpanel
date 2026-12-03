@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "WeatherModel.js" as Model
 
@@ -246,8 +247,8 @@ Item {
       : (contentCol.implicitHeight + Style.spacing.md * 2)
     implicitHeight: contentCol.implicitHeight + Style.spacing.md * 2
     radius: Style.cornerRadius
-    color: Util.alpha(Color.popups.background, 0.45)
-    borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(1)))
+    color: Util.alpha(Commons.Color.popups.background, 0.45)
+    borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(1)))
 
     Column {
       id: contentCol
@@ -265,7 +266,7 @@ Item {
           id: iconLabel
           textFormat: Text.PlainText
           text: root.status === "ready" ? root.iconGlyph : (root.status === "loading" ? "…" : "")
-          color: Color.accent
+          color: Commons.Color.accent
           font.family: Style.font.family
           font.pixelSize: Style.font.display
           verticalAlignment: Text.AlignVCenter
@@ -286,7 +287,7 @@ Item {
               if (root.status === "error") return root.errorText
               return service && service.strings ? service.strings.t("weatherLoading") : "Loading…"
             }
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.heading
             font.bold: true
@@ -298,7 +299,7 @@ Item {
             visible: root.status === "ready" && root.conditionText.length > 0
             textFormat: Text.PlainText
             text: root.conditionText
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             opacity: 0.8
             font.family: Style.font.family
             font.pixelSize: Style.font.body
@@ -312,7 +313,7 @@ Item {
         visible: root.placeName.length > 0
         textFormat: Text.PlainText
         text: root.placeName
-        color: Color.muted
+        color: Commons.Color.muted
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         elide: Text.ElideRight
@@ -323,7 +324,7 @@ Item {
         visible: root.status === "ready" && root.rangeText.length > 0
         textFormat: Text.PlainText
         text: root.rangeText
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         opacity: 0.75
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall

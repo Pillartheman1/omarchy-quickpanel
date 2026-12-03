@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "SpcxStockModel.js" as Model
 
@@ -28,9 +29,9 @@ Item {
   }
   readonly property string direction: quote ? Model.changeDirection(quote.change) : "flat"
   readonly property color changeColor: {
-    if (direction === "up") return Color.accent
-    if (direction === "down") return Color.urgent
-    return Color.muted
+    if (direction === "up") return Commons.Color.accent
+    if (direction === "down") return Commons.Color.urgent
+    return Commons.Color.muted
   }
   readonly property string marketText: quote ? String(quote.marketLabel || "") : ""
   readonly property string rangeText: {
@@ -54,12 +55,12 @@ Item {
       + " (" + Model.formatSignedPct(quote.sessionChangePct) + ")"
   }
   readonly property string paletteKey: [
-    String(Color.accent),
-    String(Color.urgent),
-    String(Color.muted),
-    String(Color.popups.text),
-    String(Color.popups.border),
-    String(Color.popups.background)
+    String(Commons.Color.accent),
+    String(Commons.Color.urgent),
+    String(Commons.Color.muted),
+    String(Commons.Color.popups.text),
+    String(Commons.Color.popups.border),
+    String(Commons.Color.popups.background)
   ].join("|")
 
   width: parent ? parent.width : Style.space(280)
@@ -180,8 +181,8 @@ Item {
     id: card
     anchors.fill: parent
     radius: Style.cornerRadius
-    color: Util.alpha(Color.popups.background, 0.45)
-    borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(1)))
+    color: Util.alpha(Commons.Color.popups.background, 0.45)
+    borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(1)))
 
     // Header
     Column {
@@ -204,7 +205,7 @@ Item {
             width: parent.width
             textFormat: Text.PlainText
             text: root.ticker
-            color: Color.popups.text
+            color: Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.caption
             font.bold: true
@@ -215,7 +216,7 @@ Item {
             width: parent.width
             textFormat: Text.PlainText
             text: root.company
-            color: Color.muted
+            color: Commons.Color.muted
             font.family: Style.font.family
             font.pixelSize: Style.font.caption
             elide: Text.ElideRight
@@ -231,7 +232,7 @@ Item {
               return service && service.strings ? service.strings.t("spcxLoading") : "…"
             return root.marketText
           }
-          color: Color.muted
+          color: Commons.Color.muted
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
         }
@@ -246,7 +247,7 @@ Item {
             return service && service.strings ? service.strings.t("spcxLoading") : "Loading…"
           return root.priceText
         }
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         font.family: Style.font.family
         font.pixelSize: Style.font.heading
         font.bold: true
@@ -270,7 +271,7 @@ Item {
         visible: root.sessionLine.length > 0
         textFormat: Text.PlainText
         text: root.sessionLine
-        color: Color.muted
+        color: Commons.Color.muted
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         elide: Text.ElideRight
@@ -291,7 +292,7 @@ Item {
         visible: root.rangeText.length > 0
         textFormat: Text.PlainText
         text: root.rangeText
-        color: Color.muted
+        color: Commons.Color.muted
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         elide: Text.ElideRight
@@ -302,7 +303,7 @@ Item {
         visible: root.volumeText.length > 0
         textFormat: Text.PlainText
         text: root.volumeText
-        color: Color.muted
+        color: Commons.Color.muted
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         horizontalAlignment: Text.AlignRight
@@ -353,7 +354,7 @@ Item {
 
           var stroke = root.changeColor
           var fill = Util.alpha(stroke, 0.18)
-          var baseline = Util.alpha(Color.muted, 0.35)
+          var baseline = Util.alpha(Commons.Color.muted, 0.35)
 
           ctx.beginPath()
           ctx.moveTo(0, h - 0.5)
