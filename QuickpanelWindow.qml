@@ -336,8 +336,8 @@ PanelWindow {
       }
 
       radius: Style.cornerRadius
-      color: Color.popups.background
-      borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(2)))
+      color: Commons.Color.popups.background
+      borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(2)))
       padding: Style.spacing.panelPadding
       clip: true
       visible: true
@@ -411,7 +411,7 @@ PanelWindow {
                 Button {
                   visible: !window.editing
                   bordered: true
-                  foreground: Color.popups.text
+                  foreground: Commons.Color.popups.text
                   text: appGrid.adding
                     ? window.t("doneAdding", "Done")
                     : window.t("addApps", "Add apps")
@@ -421,7 +421,7 @@ PanelWindow {
                 Button {
                   visible: !window.editing
                   bordered: true
-                  foreground: Color.popups.text
+                  foreground: Commons.Color.popups.text
                   text: window.t("edit", "Edit")
                   onClicked: if (service) service.beginEdit()
                 }
@@ -429,7 +429,7 @@ PanelWindow {
                 Button {
                   visible: window.editing
                   bordered: true
-                  foreground: Color.popups.text
+                  foreground: Commons.Color.popups.text
                   text: window.t("undo", "Undo")
                   onClicked: if (service) service.undoEdit()
                 }
@@ -437,7 +437,7 @@ PanelWindow {
                 Button {
                   visible: window.editing
                   bordered: true
-                  foreground: Color.accent
+                  foreground: Commons.Color.accent
                   text: window.t("done", "Done")
                   onClicked: if (service) service.doneEdit()
                 }
@@ -452,7 +452,7 @@ PanelWindow {
                   width: parent.width
                   textFormat: Text.PlainText
                   text: window.t("placement", "Placement")
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: Style.font.family
                   font.pixelSize: Style.font.caption
                 }
@@ -463,19 +463,19 @@ PanelWindow {
 
                   Button {
                     bordered: true
-                    foreground: (service && service.draftEdge === "left") ? Color.accent : Color.popups.text
+                    foreground: (service && service.draftEdge === "left") ? Commons.Color.accent : Commons.Color.popups.text
                     text: window.t("edgeLeft", "Left")
                     onClicked: if (service) service.setDraftEdge("left")
                   }
                   Button {
                     bordered: true
-                    foreground: (service && service.draftEdge === "right") ? Color.accent : Color.popups.text
+                    foreground: (service && service.draftEdge === "right") ? Commons.Color.accent : Commons.Color.popups.text
                     text: window.t("edgeRight", "Right")
                     onClicked: if (service) service.setDraftEdge("right")
                   }
                   Button {
                     bordered: true
-                    foreground: (service && service.draftEdge === "bottom") ? Color.accent : Color.popups.text
+                    foreground: (service && service.draftEdge === "bottom") ? Commons.Color.accent : Commons.Color.popups.text
                     text: window.t("edgeBottom", "Bottom")
                     onClicked: if (service) service.setDraftEdge("bottom")
                   }
@@ -573,7 +573,7 @@ PanelWindow {
                 width: appsButtonRow.btnW
                 height: parent.height
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 text: appGrid.adding
                   ? window.t("doneAdding", "Done")
                   : window.t("addApps", "Add apps")
@@ -585,7 +585,7 @@ PanelWindow {
                 width: appsButtonRow.btnW
                 height: parent.height
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 text: window.t("edit", "Edit")
                 onClicked: if (service) service.beginEdit()
               }
@@ -595,7 +595,7 @@ PanelWindow {
                 width: appsButtonRow.btnW
                 height: parent.height
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 text: window.t("undo", "Undo")
                 onClicked: if (service) service.undoEdit()
               }
@@ -605,7 +605,7 @@ PanelWindow {
                 width: appsButtonRow.btnW
                 height: parent.height
                 bordered: true
-                foreground: Color.accent
+                foreground: Commons.Color.accent
                 text: window.t("done", "Done")
                 onClicked: if (service) service.doneEdit()
               }
@@ -625,26 +625,26 @@ PanelWindow {
               anchors.verticalCenter: parent.verticalCenter
               textFormat: Text.PlainText
               text: window.t("placement", "Placement")
-              color: Color.muted
+              color: Commons.Color.muted
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
             }
 
             Button {
               bordered: true
-              foreground: (service && service.draftEdge === "left") ? Color.accent : Color.popups.text
+              foreground: (service && service.draftEdge === "left") ? Commons.Color.accent : Commons.Color.popups.text
               text: window.t("edgeLeft", "Left")
               onClicked: if (service) service.setDraftEdge("left")
             }
             Button {
               bordered: true
-              foreground: (service && service.draftEdge === "right") ? Color.accent : Color.popups.text
+              foreground: (service && service.draftEdge === "right") ? Commons.Color.accent : Commons.Color.popups.text
               text: window.t("edgeRight", "Right")
               onClicked: if (service) service.setDraftEdge("right")
             }
             Button {
               bordered: true
-              foreground: (service && service.draftEdge === "bottom") ? Color.accent : Color.popups.text
+              foreground: (service && service.draftEdge === "bottom") ? Commons.Color.accent : Commons.Color.popups.text
               text: window.t("edgeBottom", "Bottom")
               onClicked: if (service) service.setDraftEdge("bottom")
             }
@@ -652,7 +652,7 @@ PanelWindow {
 
           Rectangle {
             id: appsDivider
-            color: Util.alpha(Color.popups.border, 0.7)
+            color: Util.alpha(Commons.Color.popups.border, 0.7)
             visible: !window.isBottom
             x: 0
             y: appsCol.y + appsCol.height + Style.spacing.panelGap
@@ -662,7 +662,7 @@ PanelWindow {
 
           Rectangle {
             id: colDivider
-            color: Util.alpha(Color.popups.border, 0.7)
+            color: Util.alpha(Commons.Color.popups.border, 0.7)
             visible: window.isBottom
             x: appsCol.x + appsCol.width + Style.spacing.sm
             y: 0

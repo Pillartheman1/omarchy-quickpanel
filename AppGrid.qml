@@ -118,7 +118,7 @@ Item {
       height: visible ? implicitHeight : 0
       textFormat: Text.PlainText
       text: service && service.strings ? service.strings.t("apps") : "Apps"
-      color: Color.popups.text
+      color: Commons.Color.popups.text
       opacity: 0.7
       font.family: Style.font.family
       font.pixelSize: Style.font.caption
@@ -178,9 +178,9 @@ Item {
               Rectangle {
                 anchors.fill: parent
                 radius: Style.cornerRadius
-                color: pinMouse.containsMouse ? Util.alpha(Color.accent, 0.18) : "transparent"
+                color: pinMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.18) : "transparent"
                 border.width: pinMouse.pressed ? Style.spacing.hairline : 0
-                border.color: Color.accent
+                border.color: Commons.Color.accent
               }
 
               // Light plate so dark/black app icons (foot, cliamp) stay visible.
@@ -197,7 +197,7 @@ Item {
                 visible: pinIcon.status !== Image.Ready
                 textFormat: Text.PlainText
                 text: pinSlot.appName ? pinSlot.appName.charAt(0).toUpperCase() : "?"
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font.family: Style.font.family
                 font.pixelSize: Math.round(root.iconSize * 0.55)
                 font.bold: true
@@ -227,7 +227,7 @@ Item {
                 radius: width / 2
                 z: 20
                 visible: root.editMode
-                color: Color.urgent
+                color: Commons.Color.urgent
                 border.width: Math.max(1, Style.spacing.hairline)
                 border.color: Util.alpha("#ffffff", 0.35)
 
@@ -328,7 +328,7 @@ Item {
           horizontalAlignment: Text.AlignHCenter
           textFormat: Text.PlainText
           text: service && service.strings ? service.strings.t("empty") : "No pinned apps yet"
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           font.family: Style.font.family
           font.pixelSize: Style.font.body
         }
@@ -338,7 +338,7 @@ Item {
           horizontalAlignment: Text.AlignHCenter
           textFormat: Text.PlainText
           text: service && service.strings ? service.strings.t("emptyHint") : "Open Add apps to pin launchers here"
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           opacity: 0.65
           wrapMode: Text.WordWrap
           font.family: Style.font.family
@@ -361,7 +361,7 @@ Item {
       width: parent.width
       height: Math.max(Style.spacing.controlHeight, Style.font.body + Style.spacing.sm * 2)
       radius: Style.cornerRadius
-      color: Util.alpha(Color.popups.text, 0.06)
+      color: Util.alpha(Commons.Color.popups.text, 0.06)
       borderSpec: Border.none()
       padding: Style.spacing.sm
 
@@ -369,7 +369,7 @@ Item {
         id: filterField
         anchors.fill: parent
         anchors.margins: Style.spacing.sm
-        color: Color.popups.text
+        color: Commons.Color.popups.text
         font.family: Style.font.family
         font.pixelSize: Style.font.body
         text: root.filterText
@@ -380,7 +380,7 @@ Item {
           visible: !filterField.text
           textFormat: Text.PlainText
           text: service && service.strings ? service.strings.t("searchApps") : "Search apps"
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           opacity: 0.45
           font: filterField.font
           verticalAlignment: Text.AlignVCenter
@@ -415,7 +415,7 @@ Item {
             width: searchColumn.width
             height: Style.spacing.popupRowHeight + Style.spacing.sm
             radius: Style.cornerRadius
-            color: rowMouse.containsMouse ? Util.alpha(Color.accent, 0.16) : "transparent"
+            color: rowMouse.containsMouse ? Util.alpha(Commons.Color.accent, 0.16) : "transparent"
 
             readonly property string desktopId: modelData && modelData.id ? String(modelData.id) : ""
             readonly property string appName: modelData && modelData.name ? String(modelData.name) : desktopId
@@ -446,7 +446,7 @@ Item {
                   visible: rowIcon.status !== Image.Ready
                   textFormat: Text.PlainText
                   text: row.appName ? row.appName.charAt(0).toUpperCase() : "?"
-                  color: Color.popups.text
+                  color: Commons.Color.popups.text
                   font.family: Style.font.family
                   font.pixelSize: Style.font.body
                   font.bold: true
@@ -469,7 +469,7 @@ Item {
                 width: Math.max(0, parent.width - x - pinMark.width - parent.spacing)
                 textFormat: Text.PlainText
                 text: row.appName
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 elide: Text.ElideRight
                 font.family: Style.font.family
                 font.pixelSize: Style.font.body
@@ -481,7 +481,7 @@ Item {
                 visible: row.pinned
                 textFormat: Text.PlainText
                 text: "●"
-                color: Color.accent
+                color: Commons.Color.accent
                 font.pixelSize: Style.font.caption
               }
             }
@@ -508,7 +508,7 @@ Item {
           topPadding: Style.spacing.xl
           textFormat: Text.PlainText
           text: service && service.strings ? service.strings.t("noMatches") : "No matching apps"
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           opacity: 0.65
           font.family: Style.font.family
           font.pixelSize: Style.font.caption

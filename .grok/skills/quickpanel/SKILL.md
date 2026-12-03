@@ -125,7 +125,7 @@ Do not re-implement full network/bluetooth/audio panels here — those stay in t
 | Id | Default span | Notes |
 |----|--------------|-------|
 | `Weather` | 1 | Open-Meteo + Omarchy `weather.json` location (`widgets/WeatherModel.js`) |
-| `AnalogueClock` | 2 | Theme via `Color.accent` / `Color.popups.*` / `Color.muted` |
+| `AnalogueClock` | 2 | Theme via `Commons.Color.accent` / `Commons.Color.popups.*` / `Commons.Color.muted` |
 | `SpcxStock` | 2 | Live SPCX (SpaceX) quote + sparkline; CNBC quote + Nasdaq chart |
 | `SystemGauges` | 1 | Dual analogue CPU + RAM; stacked on bottom, side-by-side on left/right; `/proc/stat` + `/proc/meminfo` |
 
@@ -135,7 +135,7 @@ Do not re-implement full network/bluetooth/audio panels here — those stay in t
    - `property var service` — for `service.strings.t(...)` and helpers
    - `property bool active` — pause timers/network when the panel is hidden
 2. **Optimize for both orientations** — fill the cell; reflow with anchors/`Row`/`Column` so side (tall) and bottom (full-height strip) both look intentional. See **Dual layout**.
-3. **Style** with Omarchy kit only: `qs.Commons` / `qs.Ui` (`Style`, `Color`, `Util`, `Button`, `BorderSurface`). Motion under 300ms via `Style.duration(...)`.
+3. **Style** with Omarchy kit only: `import qs.Commons` plus `import qs.Commons as Commons` / `qs.Ui` (`Style`, `Commons.Color`, `Util`, `Button`, `BorderSurface`). Motion under 300ms via `Style.duration(...)`.
 4. **Register** in all three places:
    - `Model.js` → `knownWidgetIds()`, `defaultSpanFor(id)`, and `defaultWidgets()` if it should ship on
    - `WidgetGrid.qml` → `componentFor()` switch + `Component { id: nameComponent; Name {} }`

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "SystemGaugesModel.js" as Model
 
@@ -37,12 +38,12 @@ Item {
   readonly property string ramText: ready ? Model.formatPercent(ramPercent) : "—"
 
   readonly property string paletteKey: [
-    String(Color.accent),
-    String(Color.urgent),
-    String(Color.muted),
-    String(Color.popups.text),
-    String(Color.popups.border),
-    String(Color.popups.background)
+    String(Commons.Color.accent),
+    String(Commons.Color.urgent),
+    String(Commons.Color.muted),
+    String(Commons.Color.popups.text),
+    String(Commons.Color.popups.border),
+    String(Commons.Color.popups.background)
   ].join("|")
 
   width: parent ? parent.width : Style.space(280)
@@ -129,10 +130,10 @@ Item {
     var r = Math.min(w * 0.44, h * 0.62)
     if (r < 8) return
 
-    var track = Util.alpha(Color.muted, 0.4)
-    var fill = hot ? Color.urgent : Color.accent
-    var textCol = Color.popups.text
-    var muted = Color.muted
+    var track = Util.alpha(Commons.Color.muted, 0.4)
+    var fill = hot ? Commons.Color.urgent : Commons.Color.accent
+    var textCol = Commons.Color.popups.text
+    var muted = Commons.Color.muted
 
     var start = Math.PI
     var sweep = Math.PI
@@ -207,8 +208,8 @@ Item {
     id: card
     anchors.fill: parent
     radius: Style.cornerRadius
-    color: Util.alpha(Color.popups.background, 0.45)
-    borderSpec: Border.surfaceSpec("popups", "border", Color.popups.border, Math.max(1, Style.space(1)))
+    color: Util.alpha(Commons.Color.popups.background, 0.45)
+    borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Math.max(1, Style.space(1)))
 
     Item {
       id: gaugeHost
@@ -254,7 +255,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             textFormat: Text.PlainText
             text: root.cpuText
-            color: root.cpuNeedle >= 85 ? Color.urgent : Color.popups.text
+            color: root.cpuNeedle >= 85 ? Commons.Color.urgent : Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: root.stackGauges ? Style.font.caption : Style.font.body
             font.bold: true
@@ -264,7 +265,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             textFormat: Text.PlainText
             text: root.cpuLabel
-            color: Color.muted
+            color: Commons.Color.muted
             font.family: Style.font.family
             font.pixelSize: Style.font.caption
           }
@@ -303,7 +304,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             textFormat: Text.PlainText
             text: root.ramText
-            color: root.ramNeedle >= 90 ? Color.urgent : Color.popups.text
+            color: root.ramNeedle >= 90 ? Commons.Color.urgent : Commons.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: root.stackGauges ? Style.font.caption : Style.font.body
             font.bold: true
@@ -313,7 +314,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             textFormat: Text.PlainText
             text: root.ramLabel + (root.ramDetail ? "  " + root.ramDetail : "")
-            color: Color.muted
+            color: Commons.Color.muted
             font.family: Style.font.family
             font.pixelSize: Style.font.caption
             elide: Text.ElideRight
